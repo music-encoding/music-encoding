@@ -19,6 +19,8 @@
 -->
 <?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 <?xml-model href="../validation/mei_odds.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../validation/mei-purify.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="../validation/mei-source.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" version="4.9" rend="book" xml:lang="en">
    <teiHeader>
       <fileDesc>
@@ -1774,7 +1776,18 @@
                            <specDesc key="layoutDesc"/>
                            <specDesc key="supportDesc"/>
                         </specList>
-                        </p>
+                     </p>
+                     <p>Distinguish the elements: If the issue is primarily page organization (columns/ruled lines/staves and how writing fits into the page design), use <gi scheme="MEI">layoutDesc</gi>. If you are describing the physical carrier (paper/parchment and its features), use <gi scheme="MEI">supportDesc</gi>.</p>
+                     <p>
+                        The <gi scheme="MEI">layoutDesc</gi> element is used to describe the layout of text and/or music on the page, i.e., the organization of the writing/printing space and recurring page design features. This is the place to document layout regimes such as single vs. multiple columns, changes in layout across sections, typical distribution of music/text blocks, and other page-planning evidence (including recurring ruling patterns, staff ruling regimes, or typical line/staff counts when those are stable enough to be meaningful). 
+                     </p>
+                     <p>
+                        <gi scheme="MEI">layoutDesc</gi> should describe the architecture of a page. If the manuscript exhibits multiple distinct layout patterns (e.g., different quires, different campaigns, or later additions with a different layout), document these differences explicitly in separate statements. See also <gi scheme="MEI">accMat</gi>, <gi scheme="MEI">addDesc</gi> and <gi scheme="MEI">decoDesc</gi>, <gi scheme="MEI">sealDesc</gi> or <gi scheme="MEI">supportDesc</gi>.
+                     </p>
+                     <p>
+                        The element <gi scheme="MEI">supportDesc</gi> is used to describe the material support (the carrier) of the item, i.e., what the leaves/pages are made of and relevant physical characteristics of that support. This includes the predominant material (optionally expressed via <att>material</att>, e.g., paper/parchment/mixed) as well as descriptive statements about features that materially affect identification and handling of the source (e.g., thickness, preparation, damage, repairs, discoloration). To record these in more detail, use the structured elements in <gi scheme="MEI">physDesc</gi>. There you can also record information on watermarks using the intended <gi scheme="MEI">watermarkDesc</gi> element. For recording the order of leaves and pages, MEI provides an element called <gi scheme="MEI">foliation</gi>.</p>
+                     <p><gi scheme="MEI">supportDesc</gi> is the correct place for information that helps answer questions such as: Is the object paper or parchment? Is it mixed? Are there distinguishing physical features of the support itself? When helpful, include extent-style statements (number of leaves/pages) and concise notes on the condition as it relates to the support.
+                     </p>
                   </div>
                   <div xml:id="scriptDesc" type="div4">
                      <head>Description of Script</head>
@@ -1783,6 +1796,9 @@
                            <specDesc key="scriptDesc"/>
                         </specList>
                      </p>
+                     <p>The scripts and hands used in the item can be described in <gi scheme="MEI">scriptDesc</gi>. The description records what is necessary to characterize the writing (or multiple writings) in a way that supports identification, dating, localization, and interpretation. Typical statements include the general script type(s), notable features (e.g., ductus, letterforms at a high level), and the presence of multiple hands or later additions. When an item mixes script types, the distribution may be captured (e.g., “rubrics in a more formal display script, main text in cursive”).
+                        </p>
+                     <p><gi scheme="MEI">scriptDesc</gi> is suitable for a brief summary (“main text in one cursive hand; later additions in a second hand”). For a more detailed account where required (e.g., distinguishing the main hand from a correcting hand, or different inks corresponding to different hands), the structured elements <gi scheme="MEI">handList</gi> and <gi scheme="MEI">hand</gi> may be used.</p>
                   </div>
                   <div xml:id="addDesc" type="div4">
                      <head>Additional Elements for Source Description</head>
@@ -1802,6 +1818,7 @@
                            </figure>
                         </p>
                         <p>For <gi scheme="MEI">captureMode</gi> see <ptr target="#audioAndOther"/>.</p>
+                        <p>Typographic and typeface features of printed sources (or printed parts within otherwise mixed sources) can be described in <gi scheme="MEI">typeDesc</gi>. This includes the identification of typefaces/font styles where possible, the use of multiple typefaces (e.g., contrasting display type on title pages vs. text type), and notable printing characteristics that help characterize the artifact (e.g., consistent use of a particular type family, mixtures that may indicate printing campaigns, or typographic features that support dating/localization).</p>
                      </div>
                      <div xml:id="sourcesAdditions" type="div5">
                         <head>Handwriting, Additions, Accompaning</head>
@@ -1812,8 +1829,16 @@
                               <specDesc key="handList"/>
                            </specList>
                         </p>
-                        <p>In documents (handwritten or printed) there can be various kinds of entries, additions, corrections, marginalia and revisions; all these interventions in the <q>original</q> manuscript can be documented under <gi scheme="MEI">addDesc</gi>. However, it is important to understand that these are not additions to the musical text directly. These additions to the document can come from the composer himself, copyists, typesetters, publishers, previous owners, or librarians. These entries are usually indicated in the continuous text with an indication of the location within the document as well as the means of writing used. E.g. <quote>Auf fol. 109v links mit Bleistift von Schindler „NB (Sch.) Hier fehlen 8 Takte (auch im Chor). jedoch die eine spätere […]“</quote> (see <ref target="https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=PPN756658373&amp;PHYSID=PHYS_0398&amp;DMDID=DMDLOG_0005">facsimile</ref>).
+                        <p>
+                           <gi scheme="MEI">accMat</gi> can be used to describe accompanying material that is physically or historically closely associated with the described item, e.g., loose or bound-in documents, fragments, later additions, inserts, or other non-contemporaneous materials kept with the source. It is important to record enough detail to identify what the accompanying material is and how it relates to the item (optionally including extent, content summary, dates, provenance notes, etc.).
                         </p>
+                        <p>
+                           <figure>
+                              <head>Example of using <gi scheme="MEI">accMat</gi></head>
+                              <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="code" xml:space="preserve"><xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="../examples/header/header-sample103.txt" parse="text"/></egXML>
+                           </figure>
+                        </p>
+                        <p>In documents (handwritten or printed) there can be various kinds of entries, additions, corrections, marginalia and revisions; all these interventions in the <q>original</q> manuscript can be documented under <gi scheme="MEI">addDesc</gi>. However, it is important to understand that these are not additions to the musical text directly. These additions to the document can come from the composer himself, copyists, typesetters, publishers, previous owners, or librarians. These entries are usually indicated in the continuous text with an indication of the location within the document as well as the means of writing used. E.g. <quote>Auf fol. 109v links mit Bleistift von Schindler „NB (Sch.) Hier fehlen 8 Takte (auch im Chor). jedoch die eine spätere […]“</quote> (see <ref target="https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=PPN756658373&amp;PHYSID=PHYS_0398&amp;DMDID=DMDLOG_0005">facsimile</ref>).</p>
                         <p>This entry could be encoded as follows:</p>
                         <p>
                            <figure>
@@ -1866,6 +1891,7 @@
                               <specDesc key="secFolio"/>
                            </specList>
                         </p>
+                        <p>The <gi scheme="MEI">catchwords</gi> element is used to mark up (catch-)phrases that indicate the text on the following page. This is common in librettos, e.g., G. F. Handel: Giulio Cesare in Egitto (<ref target="https://archive.org/details/giuliocesareineg00hand/page/12/mode/2up">p. 12-13</ref>) or printed music books, e.g., in Brasenose College UB/S III 18/1 (<ref target="https://digital.bodleian.ox.ac.uk/objects/aeb0a34b-c27c-47be-a69c-1ff818810e50/surfaces/25cf11f5-65fe-40ea-9925-4ec5eb6448c4/">fol. B1r</ref>).</p>
                      </div>
                </div>
                </div>
