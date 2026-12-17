@@ -340,25 +340,25 @@
                 </xsl:for-each>
             </xsl:when>
             <xsl:when test="$type = 'attClass'">
-                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:specDesc[@key = $ident]/ancestor::tei:div[1]/@xml:id]">
+                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:classSpec[@ident = $ident]/ancestor::tei:div[1]/@xml:id]">
                     <xsl:variable name="chapter" select="." as="node()"/>
-                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:specDesc[@key = $ident])" as="xs:boolean"/>
+                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:classSpec[@ident = $ident])" as="xs:boolean"/>
                     <xsl:variable name="class" select="'chapterLink' || (if($hasSpecDesc) then(' desc') else(''))" as="xs:string"/>
                     <a class="{$class}" href="#{$chapter/@xml:id}" title="{$chapter/@number || ' ' || $chapter/@head}"><xsl:value-of select="$chapter/@number || ' ' || $chapter/@head"/></a>
                 </xsl:for-each>
             </xsl:when>
             <xsl:when test="$type = 'modelClass'">
-                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:specDesc[@key = $ident]/ancestor::tei:div[1]/@xml:id]">
+                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:classSpec[@ident = $ident]/ancestor::tei:div[1]/@xml:id]">
                     <xsl:variable name="chapter" select="." as="node()"/>
-                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:specDesc[@key = $ident])" as="xs:boolean"/>
+                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:classSpec[@ident = $ident])" as="xs:boolean"/>
                     <xsl:variable name="class" select="'chapterLink' || (if($hasSpecDesc) then(' desc') else(''))" as="xs:string"/>
                     <a class="{$class}" href="#{$chapter/@xml:id}" title="{$chapter/@number || ' ' || $chapter/@head}"><xsl:value-of select="$chapter/@number || ' ' || $chapter/@head"/></a>
                 </xsl:for-each>
             </xsl:when>
             <xsl:when test="$type = 'dataType'">
-                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:specDesc[@key = $ident]/ancestor::tei:div[1]/@xml:id]">
+                <xsl:for-each select="$all.chapters/descendant-or-self::chapter[@xml:id = $chapters//tei:ident[text() = $ident]/ancestor::tei:div[1]/@xml:id or @xml:id = $chapters//tei:dataSpec[@ident = $ident]/ancestor::tei:div[1]/@xml:id]">
                     <xsl:variable name="chapter" select="." as="node()"/>
-                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:specDesc[@key = $ident])" as="xs:boolean"/>
+                    <xsl:variable name="hasSpecDesc" select="exists($chapter//tei:dataSpec[@ident = $ident])" as="xs:boolean"/>
                     <xsl:variable name="class" select="'chapterLink' || (if($hasSpecDesc) then(' desc') else(''))" as="xs:string"/>
                     <a class="{$class}" href="#{$chapter/@xml:id}" title="{$chapter/@number || ' ' || $chapter/@head}"><xsl:value-of select="$chapter/@number || ' ' || $chapter/@head"/></a>
                 </xsl:for-each>

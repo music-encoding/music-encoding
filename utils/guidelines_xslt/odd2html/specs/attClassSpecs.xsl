@@ -60,7 +60,7 @@
     <xsl:function name="tools:getAttClassSpecPage" as="node()">
         <xsl:param name="att.class" as="node()"/>
         
-        <xsl:variable name="refs" select="tools:getReferencesFacet(tools:getReferencingChapters($att.class/@ident, 'modelClass'))" as="node()?"/>
+        <xsl:variable name="refs" select="tools:getReferencesFacet(tools:getReferencingChapters($att.class/@ident, 'attClass'))" as="node()?"/>
         <xsl:variable name="moduleFacet" select="tools:getModuleFacet($att.class)" as="node()"/>
         <xsl:variable name="attributesFacet" select="tools:getAttributesFacet($att.class)" as="node()"/>
         
