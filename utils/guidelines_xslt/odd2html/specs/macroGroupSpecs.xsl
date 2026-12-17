@@ -62,6 +62,8 @@
     <xsl:function name="tools:getMacroGroupSpecPage" as="node()">
         <xsl:param name="macro.group" as="node()"/>
         
+        <xsl:variable name="refs" select="tools:getReferencesFacet(tools:getReferencingChapters($macro.group/@ident, 'macroGroup'))" as="node()?"/>
+        
         <xsl:variable name="moduleFacet" select="tools:getModuleFacet($macro.group)" as="node()"/>
         
         <xsl:variable name="containedByFacet" select="tools:getContainedByFacet($macro.group)" as="node()"/>
