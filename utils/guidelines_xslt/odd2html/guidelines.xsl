@@ -146,21 +146,36 @@
             <xd:p>Attribute / Model class references</xd:p>
         </xd:desc>
     </xd:doc>
-    <xsl:template match="tei:ident[@type = 'class']" mode="guidelines">
-        <xsl:variable name="text" select="string(text())" as="xs:string"/>
+    <xsl:template match="tei:ident[@type = ('class', 'attClass', 'modelClass', 'macro', 'macroGroup', 'dataType', 'datatype')]" mode="guidelines">
+        <xsl:variable name="text" select="normalize-space(string(.))" as="xs:string"/>
+        <xsl:variable name="found.type" as="xs:string?">
+            <xsl:choose>
+                <xsl:when test="$text = $att.classes/@ident">attClass</xsl:when>
+                <xsl:when test="$text = $model.classes/@ident">modelClass</xsl:when>
+                <xsl:when test="$text = $data.types/@ident">dataType</xsl:when>
+                <xsl:when test="$text = $macro.groups/@ident">macroGroup</xsl:when>
+            </xsl:choose>
+        </xsl:variable>
+        <xsl:variable name="allowed.types" as="xs:string*" select="
+            if (@type = 'class') then ('attClass', 'modelClass')
+            else if (@type = 'macro') then ('dataType', 'macroGroup')
+            else if (@type = 'datatype') then 'dataType'
+            else string(@type)"/>
         <xsl:choose>
-            <xsl:when test="$text = //tei:classSpec/@ident">
+            <xsl:when test="exists($found.type)">
+                <xsl:if test="not($found.type = $allowed.types)">
+                    <xsl:message terminate="no" select="'WARNING: tei:ident ' || $text || ' in chapter ' || ancestor::tei:div[1]/@xml:id || ' has @type=' || @type || ', but is a ' || $found.type || '. Please fix @type.'"/>
+                </xsl:if>
                 <a class="{tools:getLinkClasses($text)}" href="#{$text}"><xsl:value-of select="$text"/></a>
             </xsl:when>
             <xsl:otherwise>
-                <xsl:message terminate="no" select="'ERROR: Unable to identify class ' || $text || ' from tei:ident element. No link created.'"/>
+                <xsl:message terminate="no" select="'ERROR: Unable to identify ' || @type || ' ' || $text || ' from tei:ident element. No link created.'"/>
                 <span class="ident">
                     <xsl:apply-templates select="node()" mode="#current"/> [not available in this MEI customization]
                 </span>
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
-    
     
     <xd:doc>
         <xd:desc>
